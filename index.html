@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="A premium glassmorphism weather dashboard with real-time conditions and 5-day forecasts."
+    />
+    <title>Climora Weather</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body class="weather-clear">
+    <div class="ambient ambient-one"></div>
+    <div class="ambient ambient-two"></div>
+    <div class="particle-field" aria-hidden="true">
+      <span></span>
+      <span></span>
+      <span></span>
+      <span></span>
+      <span></span>
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Climora Weather home">
+        <span class="brand-mark">
+          <span class="brand-mark-core">C</span>
+          <span class="brand-orbit"></span>
+        </span>
+        <span class="brand-copy">
+          <span class="brand-name">Climora</span>
+          <span class="brand-tagline">Atmospheric intelligence</span>
+        </span>
+      </a>
+      <div class="clock">
+        <span id="currentDate">--</span>
+        <strong id="currentTime">--:--</strong>
+      </div>
+    </header>
+
+    <main class="app-shell">
+      <section class="hero">
+        <p class="eyebrow">Live atmospheric intelligence</p>
+        <h1>Weather, rendered with calm precision.</h1>
+
+        <form class="search-panel glass" id="searchForm">
+          <label class="sr-only" for="cityInput">Search city</label>
+          <div class="search-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24">
+              <path
+                d="m21 21-4.35-4.35m2.35-5.15a7.5 7.5 0 1 1-15 0 7.5 7.5 0 0 1 15 0Z"
+              />
+            </svg>
+          </div>
+          <input
+            id="cityInput"
+            type="search"
+            placeholder="Search city, state, or country"
+            autocomplete="off"
+            spellcheck="false"
+          />
+          <button type="submit" aria-label="Search weather">
+            <span>Search</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M5 12h14m-6-6 6 6-6 6" />
+            </svg>
+          </button>
+        </form>
+
+        <div class="quick-actions">
+          <button class="icon-action" id="locationButton" type="button">
+            <span aria-hidden="true">⌖</span>
+            <span>Use my location</span>
+          </button>
+          <div class="unit-toggle" role="group" aria-label="Temperature units">
+            <button class="active" type="button" data-unit="metric">°C</button>
+            <button type="button" data-unit="imperial">°F</button>
+          </div>
+          <button class="icon-action" id="favoriteButton" type="button">
+            <span aria-hidden="true">☆</span>
+            <span>Save city</span>
+          </button>
+        </div>
+
+        <div class="recent-wrap" id="recentWrap" hidden>
+          <span>Recent</span>
+          <div class="recent-list" id="recentList"></div>
+        </div>
+
+        <div class="recent-wrap favorites-wrap" id="favoritesWrap" hidden>
+          <span>Favorites</span>
+          <div class="recent-list favorites-list" id="favoritesList"></div>
+        </div>
+      </section>
+
+      <section class="dashboard" aria-live="polite">
+        <article class="weather-card glass reveal" id="weatherCard">
+          <div class="card-topline">
+            <div>
+              <p class="muted">Current weather</p>
+              <h2 id="locationName">New York, United States</h2>
+            </div>
+            <div class="condition-pill" id="conditionPill">Clear</div>
+          </div>
+
+          <div class="temperature-row">
+            <div>
+              <div class="temp-value"><span id="temperature">24</span><sup>&deg;C</sup></div>
+              <p id="weatherCondition">Clear sky</p>
+            </div>
+            <div class="weather-orb" id="weatherIcon" aria-hidden="true">☀</div>
+          </div>
+
+          <div class="meta-strip">
+            <div>
+              <span>Feels like</span>
+              <strong id="feelsLike">24&deg;C</strong>
+            </div>
+            <div>
+              <span>Wind</span>
+              <strong id="windSpeed">8 km/h</strong>
+            </div>
+            <div>
+              <span>Humidity</span>
+              <strong id="humidity">52%</strong>
+            </div>
+          </div>
+        </article>
+
+        <section class="details-grid" id="detailsGrid">
+          <article class="detail-card glass reveal">
+            <span class="detail-icon">↧</span>
+            <p>Pressure</p>
+            <strong id="pressure">1014 hPa</strong>
+          </article>
+          <article class="detail-card glass reveal">
+            <span class="detail-icon">◌</span>
+            <p>Visibility</p>
+            <strong id="visibility">10 km</strong>
+          </article>
+          <article class="detail-card glass reveal">
+            <span class="detail-icon">↗</span>
+            <p>Sunrise</p>
+            <strong id="sunrise">06:04</strong>
+          </article>
+          <article class="detail-card glass reveal">
+            <span class="detail-icon">↘</span>
+            <p>Sunset</p>
+            <strong id="sunset">19:42</strong>
+          </article>
+          <article class="detail-card aqi-card glass reveal">
+            <span class="detail-icon">AQ</span>
+            <p>Air quality</p>
+            <strong id="aqiValue">--</strong>
+            <small id="aqiLabel">Awaiting data</small>
+          </article>
+        </section>
+      </section>
+
+      <section class="hourly-section">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Next hours</p>
+            <h2>Hourly rhythm</h2>
+          </div>
+          <span id="hourlySummary">Tracking short-term shifts</span>
+        </div>
+        <div class="hourly-strip glass" id="hourlyStrip"></div>
+      </section>
+
+      <section class="forecast-section">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Next five days</p>
+            <h2>Forecast arc</h2>
+          </div>
+          <span id="forecastSummary">Calibrating sky data</span>
+        </div>
+        <div class="forecast-grid" id="forecastGrid"></div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span>Powered by WeatherAPI.com</span>
+      <span>Built with HTML, CSS, and Fetch</span>
+    </footer>
+
+    <div class="toast" id="toast" role="status" aria-live="assertive"></div>
+    <template id="skeletonTemplate">
+      <div class="skeleton-card glass">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+    </template>
+
+    <script src="script.js"></script>
+  </body>
+</html>

@@ -1,0 +1,9 @@
+{
+  "name": "climora-weather",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A premium weather dashboard with a private WeatherAPI.com proxy.",
+  "scripts": {
+    "start": "node dev-server.js"
+  }
+}
